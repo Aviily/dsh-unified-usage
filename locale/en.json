@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Unified usage widget",
+    "description": "One floating widget with 1 DS and 2 Ark tabs. DS reads the existing whale balance service and local ledger; Ark queries the signed-in Ark CLI without inference calls. Click the tabs or press 1/2 while the panel is open. Disabling this bundle restores the legacy whale UI."
+  }
+}

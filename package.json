@@ -1,0 +1,37 @@
+{
+  "name": "@local/dsh-unified-usage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一个悬浮挂件中的 DeepSeek 余额记账与火山方舟套餐额度，支持 1 DS、2 火山页签和数字键切换。",
+  "author": "Aviily",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "volcengine", "ark", "usage"],
+  "homepage": "https://github.com/Aviily/dsh-unified-usage#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aviily/dsh-unified-usage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Aviily/dsh-unified-usage/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "LICENSE"],
+  "engines": { "node": ">=22", "dsh": "^0.4.0-alpha.1" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-slots", "@deepseek-ai/dsh-client-locale"]
+    }
+  },
+  "scripts": { "test": "node --test tests/unified.test.mjs" },
+  "license": "MIT"
+}
